@@ -207,3 +207,10 @@ button[disabled] { opacity: .6; cursor: wait; }
   .conta td { font-size: 15px; }
   .conta td.v { font-size: 16px; }
 }
+
+/* Faixa da escala 5x2 (gancho de dez/2026 a jan/2027) */
+.faixa-5x2 { background: var(--verde-bg); border-block: 1px solid rgba(46,229,157,.35); padding: 28px 0; }
+.faixa-5x2 p { margin: 0 0 8px; max-width: 820px; font-size: 17px; }
+.faixa-5x2 p:first-child { font-size: clamp(18px, 2vw, 22px); }
+.faixa-5x2 b { color: var(--verde); }
+.faixa-5x2 .btn { margin-top: 10px; }
