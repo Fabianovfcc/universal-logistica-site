@@ -11,6 +11,43 @@
   const textoWpp = B2B
     ? 'Oi, Fabiano! Vi a página para fornecedores da Universal Logística e quero entender quanto a minha entrega está custando.'
     : 'Oi, Fabiano! Vi o site da Universal Logística e quero entender quanto a minha entrega está custando.'
+  // Contagem anônima para o painel de dados da Mesa (tabela site_eventos): sem IP, sem cookie.
+  // A sessão é um código aleatório que vive só nesta aba (sessionStorage). Links nossos podem trazer
+  // ?utm_source=…&utm_campaign=…&utm_content=…&ref=<id do lead> para o painel saber de onde veio.
+  const evento = (() => {
+    const cfg = window.UNIVERSAL_SITE
+    const guarda = (() => { try { return sessionStorage } catch { return null } })()
+    const ler = (k) => guarda?.getItem('ul_' + k) ?? null
+    const gravar = (k, v) => { try { guarda?.setItem('ul_' + k, v) } catch {} }
+    const q = new URLSearchParams(location.search)
+    for (const [k, p] of [['origem', 'utm_source'], ['campanha', 'utm_campaign'], ['conteudo', 'utm_content'], ['ref', 'ref']]) {
+      if (q.get(p)) gravar(k, q.get(p).slice(0, 80))
+    }
+    let sessao = ler('sessao')
+    if (!sessao) { sessao = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); gravar('sessao', sessao) }
+    let refHost = ''
+    try { refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '' } catch {}
+    if (refHost === location.hostname) refHost = ''
+    if (refHost && !ler('referencia')) gravar('referencia', refHost)
+    const deduz = (h) => /google\./.test(h) ? 'google' : /instagram|facebook|fb\./.test(h) ? 'instagram' : /mail|outlook|yahoo/.test(h) ? 'email' : h ? 'outro_site' : 'direto'
+    const pagina = /privacidade/.test(location.pathname) ? 'privacidade' : B2B ? 'fornecedores' : 'varejo'
+    const celular = matchMedia('(max-width: 760px)').matches || /Mobi|Android/i.test(navigator.userAgent)
+    return (tipo, valor = null) => {
+      if (!cfg?.supabaseUrl || !cfg?.anonKey || location.protocol === 'file:') return
+      fetch(`${cfg.supabaseUrl}/rest/v1/rpc/registrar_evento_site`, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey },
+        body: JSON.stringify({
+          p_tipo: tipo, p_pagina: pagina, p_sessao: sessao,
+          p_origem: ler('origem') ?? deduz(ler('referencia') ?? ''), p_campanha: ler('campanha'), p_conteudo: ler('conteudo'),
+          p_referencia: ler('referencia'), p_dispositivo: celular ? 'celular' : 'computador', p_valor: valor, p_ref: ler('ref'),
+        }),
+      }).catch(() => {})
+    }
+  })()
+  evento('visita')
+  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href*="wa.me"]')) evento('whatsapp') })
+
   document.querySelectorAll('[data-wpp]').forEach((a) => {
     a.href = `https://wa.me/${WPP}?text=${encodeURIComponent(textoWpp)}`
     a.target = '_blank'; a.rel = 'noopener'
@@ -69,6 +106,19 @@
   $('calc').addEventListener('input', calcular)
   calcular()
 
+  // Painel: chegou na calculadora (1x) e usou de verdade (3 s depois da última mudança, 1x por página)
+  const secaoCalc = document.getElementById('calculadora')
+  if (secaoCalc && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { evento('calculadora_vista'); obs.disconnect() } }, { threshold: 0.3 })
+    obs.observe(secaoCalc)
+  }
+  let usou = false, espera = null
+  $('calc').addEventListener('input', () => {
+    if (usou) return
+    clearTimeout(espera)
+    espera = setTimeout(() => { usou = true; evento('calculadora_usada', ultimo?.total ?? null) }, 3000)
+  })
+
   // Formulário → CRM
   const form = $('form-lead')
   const msg = $('form-msg')
@@ -101,6 +151,7 @@
         const erro = await r.json().catch(() => ({}))
         throw new Error(erro.message || 'falha')
       }
+      evento('formulario', ultimo?.total ?? null)
       form.reset()
       msg.className = 'msg ok'
       msg.textContent = 'Recebido! O Fabiano vai te chamar no WhatsApp em breve.'
