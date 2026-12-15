@@ -29,7 +29,7 @@
     try { refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '' } catch {}
     if (refHost === location.hostname) refHost = ''
     if (refHost && !ler('referencia')) gravar('referencia', refHost)
-    const deduz = (h) => /google\./.test(h) ? 'google' : /instagram|facebook|fb\./.test(h) ? 'instagram' : /mail|outlook|yahoo/.test(h) ? 'email' : h ? 'outro_site' : 'direto'
+    const deduz = (h) => /google\./.test(h) ? 'google' : /instagram|facebook|fb\./.test(h) ? 'instagram' : /tiktok/.test(h) ? 'tiktok' : /youtube|youtu\.be/.test(h) ? 'youtube' : /linkedin|lnkd/.test(h) ? 'linkedin' : /mail|outlook|yahoo/.test(h) ? 'email' : h ? 'outro_site' : 'direto'
     const pagina = /privacidade/.test(location.pathname) ? 'privacidade' : B2B ? 'fornecedores' : 'varejo'
     const celular = matchMedia('(max-width: 760px)').matches || /Mobi|Android/i.test(navigator.userAgent)
     return (tipo, valor = null) => {
