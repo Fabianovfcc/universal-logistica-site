@@ -8,9 +8,13 @@
   // WhatsApp com mensagem pronta
   // A página B2B (fornecedores.html) usa <body data-perfil="b2b">: muda textos, não a conta.
   const B2B = document.body.dataset.perfil === 'b2b'
+  // A página curta dos vídeos (index.html, a página curta) usa <body data-pagina="5x2">: mesma conta, outro texto.
+  const P5X2 = document.body.dataset.pagina === '5x2'
   const textoWpp = B2B
     ? 'Oi, Fabiano! Vi a página para fornecedores da Universal Logística e quero entender quanto a minha entrega está custando.'
-    : 'Oi, Fabiano! Vi o site da Universal Logística e quero entender quanto a minha entrega está custando.'
+    : P5X2
+      ? 'Oi, Fabiano! Fiz a conta da 5x2 no site e quero ver com os números da minha entrega.'
+      : 'Oi, Fabiano! Vi o site da Universal Logística e quero entender quanto a minha entrega está custando.'
   // Contagem anônima para o painel de dados da Mesa (tabela site_eventos): sem IP, sem cookie.
   // A sessão é um código aleatório que vive só nesta aba (sessionStorage). Links nossos podem trazer
   // ?utm_source=…&utm_campaign=…&utm_content=…&ref=<id do lead> para o painel saber de onde veio.
@@ -144,7 +148,7 @@
           p_empresa: d.empresa, p_nome: d.nome, p_telefone: tel, p_email: d.email || null,
           p_cidade: d.cidade || null, p_entregas_dia: Math.round(ultimo?.entregasDia ?? 0) || null,
           p_entregadores: ultimo?.entregadores ?? null, p_perda_estimada: ultimo?.total ?? null,
-          p_mensagem: ((B2B ? '[Página fornecedores/B2B] ' : '') + (d.mensagem || '')).trim() || null, p_isca: d.site_url || null,
+          p_mensagem: ((B2B ? '[Página fornecedores/B2B] ' : P5X2 ? '[Página curta 5x2] ' : '') + (d.mensagem || '')).trim() || null, p_isca: d.site_url || null,
         }),
       })
       if (!r.ok) {

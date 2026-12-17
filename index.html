@@ -3,397 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal Logística · Sistema de gestão de entregas para equipe própria | Goiânia</title>
-<meta name="description" content="Rota automática, app do entregador, cliente avisado e operação no mapa ao vivo. Para empresas de Goiânia que vendem e entregam com equipe própria. Calcule quanto a sua entrega custa.">
+<title>Quanto a 5x2 vai custar na sua entrega? · Universal Logística</title>
+<meta name="description" content="A escala 5x2 começou. Faça a conta em 30 segundos: quanto custa montar rota à mão, entregador parado e entrega que volta.">
 <meta name="theme-color" content="#090d18">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Quanto a sua entrega está custando? · Universal Logística">
-<meta property="og:description" content="Sistema de gestão de entregas para quem tem equipe própria de entregadores. Faça a conta em 1 minuto.">
+<meta property="og:title" content="A 5x2 começou. Quanto ela vai custar na sua entrega?">
+<meta property="og:description" content="Faça a conta em 30 segundos com os números da sua operação.">
 <meta property="og:image" content="img/mapa.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Universal Logística",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Android, iOS (navegador)",
-  "description": "Sistema de gestão de entregas para empresas com equipe própria de entregadores: leitura da nota fiscal, roteirização, app do entregador, rastreio para o cliente e painel do gestor.",
-  "areaServed": "Goiânia e região metropolitana",
-  "provider": { "@type": "Organization", "name": "Universal Logística", "telephone": "+55-62-99287-6718" }
-}
-</script>
+<style>
+  .curta { padding: 28px 0 110px; }
+  .curta .cont { width: min(640px, 100% - 32px); }
+  .curta h1 { font: 800 clamp(30px, 7vw, 44px)/1.12 Poppins, sans-serif; }
+  .curta .lead { margin-top: 12px; font-size: 17px; }
+  .passo-t { font: 700 13px Poppins, sans-serif; letter-spacing: 2px; color: var(--mut); text-transform: uppercase; margin: 28px 0 10px; }
+  .curta .calc { display: block; }
+  .curta .calc-entrada { display: grid; gap: 14px; }
+  .curta .calc-entrada > label { display: grid; gap: 6px; font-weight: 600; }
+  .curta .calc-entrada input { font: 700 22px Poppins, sans-serif; padding: 12px 14px; }
+  .curta .calc-saida { margin-top: 14px; }
+  .aviso-5x2 { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--coral-bg); border: 1px solid rgba(255,93,108,.35); font-size: 15px; }
+  .cta-dupla { display: grid; gap: 10px; margin-top: 16px; }
+  .cta-dupla .btn { text-align: center; }
+  .curta .form-diag { display: block; margin-top: 14px; }
+  .curta .form-diag .campos { grid-template-columns: 1fr; }
+  .mais { text-align: center; margin-top: 24px; font-size: 15px; }
+  .barra-fixa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(9,13,24,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .barra-fixa .btn { flex: 1; text-align: center; padding: 12px 10px; font-size: 15px; }
+</style>
 </head>
-<body>
+<body data-pagina="5x2">
 
-<header class="topo">
-  <div class="cont topo-in">
-    <a href="#" class="marca">UNIVERSAL <b>LOGÍSTICA</b></a>
-    <nav>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#calculadora">Calculadora</a>
-      <a href="#perguntas">Perguntas</a>
-      <a href="fornecedores.html">Para fornecedores</a>
-      <a class="btn btn-pq" data-wpp href="#">Falar no WhatsApp</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<!-- HERO -->
-<section class="hero">
-  <div class="cont hero-in">
-    <div>
-      <div class="kicker">Para quem vende e entrega com equipe própria</div>
-      <h1>Toda semana, a sua entrega <span class="coral">leva dinheiro</span> do seu caixa.</h1>
-      <p class="lead">Rota no improviso, cliente ausente, entregador parado, mercadoria que volta. Descubra <b>quanto isso custa</b> na sua operação e <b>como estancar</b>.</p>
-      <div class="acoes">
-        <a class="btn" href="#calculadora">Calcular minha perda</a>
-        <a class="btn btn-sec" data-wpp href="#">Falar com o Fabiano</a>
-      </div>
-      <div class="chips"><span class="chip">Rota automática</span><span class="chip">Cliente avisado</span><span class="chip">Equipe no mapa</span><span class="chip">Ociosidade medida</span></div>
-    </div>
-    <div class="hero-cel">
-      <div class="celular c1"><img src="img/motorista-mobile.jpg" alt="App do entregador com a rota do dia" width="300" height="650"></div>
-      <div class="celular c2"><img src="img/rastreio-mobile.jpg" alt="Cliente acompanhando a entrega pelo link de rastreio" width="250" height="540" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ESCALA 5x2 (gancho de dez/2026 a jan/2027) -->
-<section class="faixa-5x2">
+<main class="curta">
   <div class="cont">
-    <p><b>A escala 5x2 começou em 16/12.</b> Cada entregador CLT tem 2 horas a menos por semana, e a entrega continua a mesma.</p>
-    <p class="sub">Cada hora parada ou rota mal feita agora pesa mais: a hora de cada um fica uns 5% mais cara. E com duas folgas por pessoa, a rota não pode depender de quem está de folga.</p>
-    <a class="btn btn-pq" href="#calculadora">Calcular minha perda</a>
-  </div>
-</section>
+    <a href="completo.html" class="marca">UNIVERSAL <b>LOGÍSTICA</b></a>
 
-<!-- CHECKLIST -->
-<section class="secao">
-  <div class="cont">
-    <div class="kicker">Responda com sinceridade</div>
-    <h2>Quantas dessas acontecem <span class="verde">na sua empresa?</span></h2>
-    <div class="grade2 checklist">
-      <label class="card item"><input type="checkbox"><span class="ic">🗺️</span><span>Alguém perde horas montando rota no <b>WhatsApp ou na planilha</b>.</span></label>
-      <label class="card item"><input type="checkbox"><span class="ic">🚪</span><span>O entregador chegou e <b>o cliente não estava</b>.</span></label>
-      <label class="card item"><input type="checkbox"><span class="ic">📞</span><span>Você descobre o atraso quando <b>o cliente liga reclamando</b>.</span></label>
-      <label class="card item"><input type="checkbox"><span class="ic">⏳</span><span>Tem entregador <b>parado esperando</b> carga ou rota, com a hora sendo paga.</span></label>
-      <label class="card item"><input type="checkbox"><span class="ic">↩️</span><span>Entrega que falha vira <b>“lembra de mandar de novo”</b>.</span></label>
-      <div class="card item alerta" id="resultado-check"><span class="ic">💸</span><span><b class="coral">Marcou 2 ou mais?</b> Então tem dinheiro saindo do seu caixa. <a href="#calculadora">Veja quanto ↓</a></span></div>
-    </div>
-  </div>
-</section>
+    <div class="kicker coral" style="margin-top:22px">A escala 5x2 começou</div>
+    <h1>Quanto a 5x2 vai custar <span class="coral">na sua entrega?</span></h1>
+    <p class="lead">Quem monta a rota agora folga. Aí são <b>2 pessoas</b> aprendendo e fazendo a mesma função. Coloque 3 números e veja a conta.</p>
 
-<!-- CALCULADORA -->
-<section class="secao calc-sec" id="calculadora">
-  <div class="cont">
-    <div class="kicker coral">O custo que não aparece na planilha</div>
-    <h2>Quanto a sua entrega <span class="coral">está custando?</span></h2>
-    <p class="lead">Coloque os números da sua operação. Usamos premissas conservadoras; nenhum desses custos aparece como “perda” no seu financeiro, mas todos saem do seu lucro.</p>
+    <section id="calculadora">
+      <div class="passo-t">1 · Sua operação</div>
+      <div class="calc">
+        <form class="card calc-entrada" id="calc" onsubmit="return false">
+          <label>Quantos entregadores?<input type="number" id="c-entregadores" min="1" max="500" value="3" inputmode="numeric"></label>
+          <label>Entregas por dia<input type="number" id="c-entregas" min="1" max="10000" value="40" inputmode="numeric"></label>
+          <label>Horas por dia montando rota<input type="number" id="c-hrota" min="0" step="0.5" value="2" inputmode="decimal"></label>
+          <details><summary>Ajustar o resto (opcional)</summary>
+            <label>Gasto com combustível por mês (R$)<input type="number" id="c-combustivel" min="0" step="100" value="3000" inputmode="numeric"></label>
+            <label>Custo de uma entrega que volta (R$)<input type="number" id="c-falha" min="0" value="35" inputmode="numeric"></label>
+            <label>Horas paradas por entregador/dia<input type="number" id="c-hparada" min="0" step="0.5" value="1"></label>
+            <label>% de entregas que falham<input type="number" id="c-taxa" min="0" max="100" step="0.5" value="5"></label>
+            <label>Minutos/dia atendendo “cadê meu pedido?”<input type="number" id="c-sac" min="0" value="40"></label>
+            <small>Hora do funcionário R$ 25 · hora do entregador R$ 20 · 22 dias úteis · 15% de combustível desperdiçado em trajeto ruim.</small>
+          </details>
+        </form>
 
-    <div class="calc">
-      <form class="card calc-entrada" id="calc" onsubmit="return false">
-        <label>Entregadores<input type="number" id="c-entregadores" min="1" max="500" value="3" inputmode="numeric"></label>
-        <label>Entregas por dia<input type="number" id="c-entregas" min="1" max="10000" value="40" inputmode="numeric"></label>
-        <label>Gasto com combustível por mês (R$)<input type="number" id="c-combustivel" min="0" step="100" value="3000" inputmode="numeric"></label>
-        <label>Custo de uma entrega que volta (R$)<input type="number" id="c-falha" min="0" value="35" inputmode="numeric"><small>Frete, tempo e retrabalho. Na dúvida, deixe R$ 35.</small></label>
-        <details><summary>Ajustar premissas</summary>
-          <label>Horas por dia montando rota<input type="number" id="c-hrota" min="0" step="0.5" value="2"></label>
-          <label>Horas paradas por entregador/dia<input type="number" id="c-hparada" min="0" step="0.5" value="1"></label>
-          <label>% de entregas que falham<input type="number" id="c-taxa" min="0" max="100" step="0.5" value="5"></label>
-          <label>Minutos/dia atendendo “cadê meu pedido?”<input type="number" id="c-sac" min="0" value="40"></label>
-          <small>Hora do funcionário R$ 25 · hora do entregador R$ 20 · 22 dias úteis · 15% de combustível desperdiçado em trajeto ruim.</small>
-        </details>
-      </form>
-
-      <div class="card calc-saida">
-        <table class="conta" id="c-tabela"></table>
-        <div class="total"><span>Perda estimada</span><span class="coral" id="c-total">R$ 0</span></div>
-        <div class="ano" id="c-ano"></div>
-        <div class="resultado" id="c-metade"></div>
-      </div>
-    </div>
-
-    <div class="card form-diag" id="diagnostico">
-      <div>
-        <h3>Quer a conta feita com a sua operação de verdade?</h3>
-        <p class="sub">No <b>diagnóstico gratuito de 15 minutos</b>, mostramos onde está o vazamento. Você sai com o número, feche ou não.</p>
-      </div>
-      <form id="form-lead" novalidate>
-        <div class="campos">
-          <label>Seu nome<input name="nome" required maxlength="80" autocomplete="name"></label>
-          <label>Empresa<input name="empresa" required maxlength="120" autocomplete="organization"></label>
-          <label>WhatsApp com DDD<input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(62) 9…"></label>
-          <label>Cidade<input name="cidade" maxlength="60" value="Goiânia" autocomplete="address-level2"></label>
-          <label class="largo">E-mail (opcional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
-          <label class="largo">Algo que queira contar? (opcional)<textarea name="mensagem" rows="2" maxlength="1000"></textarea></label>
-          <label class="isca" aria-hidden="true">Não preencha<input name="site_url" tabindex="-1" autocomplete="off"></label>
+        <div class="passo-t">2 · A conta</div>
+        <div class="card calc-saida">
+          <table class="conta" id="c-tabela"></table>
+          <div class="total"><span>Perda estimada</span><span class="coral" id="c-total">R$ 0</span></div>
+          <div class="ano" id="c-ano"></div>
+          <div class="resultado" id="c-metade"></div>
         </div>
-        <p class="lgpd">Usamos seus dados só para falar com você sobre o diagnóstico. Peça para sair a qualquer momento. <a href="privacidade.html">Privacidade</a></p>
-        <button class="btn" type="submit">Quero meu diagnóstico gratuito</button>
-        <p class="msg" id="form-msg" role="status"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- SOLUÇÃO -->
-<section class="secao" id="como-funciona">
-  <div class="cont">
-    <div class="kicker">A boa notícia</div>
-    <h2>O problema não é a sua equipe. <span class="verde">É a falta de um sistema.</span></h2>
-    <p class="lead">A Universal Logística organiza a entrega do pedido até a porta do cliente, em 4 passos e sem trocar o sistema que você já usa.</p>
-    <div class="grade4">
-      <div class="card passo"><div class="num">1</div><h3>Importa</h3><p>Lê o PDF da nota fiscal e cria o pedido com o endereço já localizado no mapa. <b>Sem digitar.</b></p></div>
-      <div class="card passo"><div class="num">2</div><h3>Roteiriza</h3><p>Divide as entregas entre os entregadores e ordena cada rota <b>com um clique</b>.</p></div>
-      <div class="card passo"><div class="num">3</div><h3>Guia</h3><p>O entregador segue a rota no celular, <b>curva a curva</b>, parada por parada.</p></div>
-      <div class="card passo"><div class="num">4</div><h3>Avisa e mede</h3><p>O cliente acompanha ao vivo e você <b>vê e mede tudo</b> no painel.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- VAZAMENTO 1 -->
-<section class="secao dor">
-  <div class="cont dor-in">
-    <div>
-      <span class="dor-num">VAZAMENTO 01 · ROTA</span>
-      <h2>De horas no WhatsApp para <span class="verde">um clique.</span></h2>
-      <p class="hoje"><b class="coral">Hoje:</b> alguém monta rota à mão e o entregador vai e volta no mesmo bairro.</p>
-      <ul class="check">
-        <li>Escolhe o depósito e os entregadores do dia e clica em <b>Montar Rotas</b></li>
-        <li>O sistema <b>divide por região</b> e calcula a <b>melhor ordem</b> de cada rota</li>
-        <li>Respeita a <b>capacidade</b> e o <b>tipo de veículo</b> de cada entregador</li>
-        <li>Chegou um pedido urgente? <b>Encaixa na rota</b> e recalcula o resto</li>
-      </ul>
-      <div class="resultado"><small>RESULTADO</small>15 entregas divididas entre 3 entregadores <b class="verde">em segundos</b>.</div>
-    </div>
-    <figure class="janela"><div class="barra"><i></i><i></i><i></i><span>Montar Rotas do Dia</span></div><img src="img/rotas-antes.jpg" alt="Tela de montar as rotas do dia" loading="lazy"></figure>
-  </div>
-</section>
-
-<!-- VAZAMENTO 2 -->
-<section class="secao dor">
-  <div class="cont dor-in inverso">
-    <div>
-      <span class="dor-num">VAZAMENTO 02 · CLIENTE AUSENTE</span>
-      <h2>Cliente avisado é cliente <span class="verde">em casa.</span></h2>
-      <p class="hoje"><b class="coral">Hoje:</b> viagem perdida, combustível jogado fora e o telefone tocando: “cadê meu pedido?”.</p>
-      <ul class="check">
-        <li>O cliente recebe pelo WhatsApp a <b>previsão de chegada</b> quando a rota sai</li>
-        <li>Novo aviso <b>15 e 10 minutos antes</b>, automático</li>
-        <li><b>Link de rastreio</b> para ver o entregador chegando no mapa</li>
-      </ul>
-      <div class="chips"><span class="chip">− Entregas frustradas</span><span class="chip">− Ligações</span><span class="chip">+ Cliente satisfeito</span></div>
-    </div>
-    <div class="bolhas-cel">
-      <div class="bolhas">
-        <div class="rotulo">O que o cliente recebe</div>
-        <div class="bolha">Olá, Fernanda! Seu pedido saiu para entrega 🚚<br>Chegada prevista: <b>14:20</b><br>Acompanhe ao vivo pelo link.<span class="hora">13:52</span></div>
-        <div class="bolha">Faltam <b>15 minutos</b> para a sua entrega. Já estamos chegando!<span class="hora">14:05</span></div>
-        <div class="bolha">Faltam <b>10 minutos</b>. Pode deixar alguém para receber? 🙂<span class="hora">14:10</span></div>
+        <div class="aviso-5x2">Na 5x2, cada hora parada pesa mais: a hora de cada um fica uns 5% mais cara, e a rota não pode depender de quem está de folga.</div>
       </div>
-      <div class="celular"><img src="img/rastreio-mobile.jpg" alt="Rastreio da entrega no celular do cliente" loading="lazy"></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- VAZAMENTO 3 -->
-<section class="secao dor">
-  <div class="cont dor-in largo-img">
-    <div>
-      <span class="dor-num">VAZAMENTO 03 · VISIBILIDADE</span>
-      <h2>Veja a operação inteira <span class="verde">numa tela.</span></h2>
-      <p class="hoje"><b class="coral">Hoje:</b> você só descobre o problema quando o cliente reclama.</p>
-      <ul class="check">
-        <li>Cada entregador <b>ao vivo no mapa</b>, com cor e rota próprias</li>
-        <li><b>Total, pendentes, em entrega e entregues</b> num só olhar</li>
-        <li>Reatribua uma entrega com um clique</li>
-      </ul>
-    </div>
-    <figure class="janela"><div class="barra"><i></i><i></i><i></i><span>Painel ao vivo</span></div><img src="img/painel.jpg" alt="Painel do gestor com mapa e indicadores" loading="lazy"></figure>
-  </div>
-</section>
-
-<!-- VAZAMENTO 4 -->
-<section class="secao dor">
-  <div class="cont dor-in largo-img inverso">
-    <div>
-      <span class="dor-num">VAZAMENTO 04 · HORA PARADA</span>
-      <h2>Hora parada vira <span class="verde">número.</span> E número se gerencia.</h2>
-      <p class="hoje"><b class="coral">Hoje:</b> a equipe espera nota, espera carga, espera rota. E ninguém mede.</p>
-      <ul class="check">
-        <li><b>% de ociosidade</b> da equipe e de cada entregador</li>
-        <li>Tempo <b>em rota</b>, tempo <b>parado</b> e <b>maior parada</b></li>
-        <li>Inclui a <b>espera no depósito</b> antes da primeira saída</li>
-      </ul>
-      <div class="resultado"><small>NA PRÁTICA</small><b class="verde">Mesma equipe, mais entregas por dia</b>, sem contratar.</div>
-    </div>
-    <div class="pilha">
-      <figure class="janela"><img src="img/kpis-secundarios.jpg" alt="Indicadores de ociosidade" loading="lazy"></figure>
-      <figure class="janela"><img src="img/ranking.jpg" alt="Ranking de entregadores" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- VAZAMENTO 5 -->
-<section class="secao dor">
-  <div class="cont dor-in">
-    <div>
-      <span class="dor-num">VAZAMENTO 05 · ENTREGA QUE VOLTA</span>
-      <h2>Entrega que falha <span class="verde">não some mais.</span></h2>
-      <p class="hoje"><b class="coral">Hoje:</b> a mercadoria volta sem motivo registrado, e a reentrega fica na memória de alguém.</p>
-      <ul class="check">
-        <li>O entregador registra o <b>motivo</b> em 2 toques</li>
-        <li>O pedido cai na <b>fila de nova tentativa</b></li>
-        <li><b>Redespachar</b> ou <b>reagendar</b> pelo WhatsApp</li>
-        <li><b>Histórico de tentativas</b> por cliente</li>
-      </ul>
-      <div class="resultado"><small>RESULTADO</small>Nenhuma entrega esquecida e <b class="verde">menos reentrega manual</b>.</div>
-    </div>
-    <div class="cel-e-tela">
-      <div class="celular"><img src="img/motorista-falha-mobile.jpg" alt="Entregador registrando o motivo da falha" loading="lazy"></div>
-      <figure class="janela"><img src="img/retorno-compacto.jpg" alt="Fila de entregas para nova tentativa" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- APP -->
-<section class="secao">
-  <div class="cont dor-in">
-    <div>
-      <div class="kicker">No celular do entregador</div>
-      <h2>Se ele usa WhatsApp, <span class="verde">ele usa o app.</span></h2>
-      <p class="lead">Abre no navegador do celular, <b>sem instalar nada</b>. Ele vê a rota, aperta um botão e segue.</p>
-      <ul class="check">
-        <li>Paradas <b>na ordem certa</b>, com cliente, endereço e progresso do dia</li>
-        <li>Navegação com <b>mapa 3D</b>, voz e a instrução de cada curva</li>
-        <li>Botões <b>Avisar: chegamos</b> e <b>Confirmar entrega</b></li>
-      </ul>
-    </div>
-    <div class="dois-cel">
-      <div class="celular"><img src="img/motorista-home-mobile.jpg" alt="Tela inicial do app do entregador" loading="lazy"></div>
-      <div class="celular"><img src="img/motorista-mobile.jpg" alt="Navegação da rota no app do entregador" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- MAPA -->
-<section class="mapa">
-  <img src="img/mapa.jpg" alt="Mapa de Goiânia com as rotas de cada entregador" loading="lazy">
-  <div class="cont mapa-txt">
-    <div class="kicker">Veja funcionando</div>
-    <h2>Toda a sua operação <span class="verde">de uma vez.</span></h2>
-    <ul class="check">
-      <li>Cada entregador com a <b>sua cor</b> e a sua rota desenhada</li>
-      <li>Traçado pelas <b>ruas reais</b>, atualizado ao vivo</li>
-      <li>Status de cada entrega <b>no mapa</b></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ANTES x DEPOIS -->
-<section class="secao">
-  <div class="cont">
-    <div class="kicker">A diferença no seu dia</div>
-    <h2>Sem sistema <span class="sub">×</span> <span class="verde">com a Universal Logística</span></h2>
-    <div class="ad">
-      <div class="ad-cab"><span></span><span>COMO É HOJE</span><span>COM A UNIVERSAL</span></div>
-      <div class="ad-lin"><b>Rota</b><span class="antes">Horas no WhatsApp e na planilha</span><span class="depois">Um clique, com a ordem otimizada</span></div>
-      <div class="ad-lin"><b>Cliente</b><span class="antes">Liga perguntando “cadê meu pedido?”</span><span class="depois">Recebe previsão, avisos e link ao vivo</span></div>
-      <div class="ad-lin"><b>Equipe</b><span class="antes">Você descobre o problema pelo cliente</span><span class="depois">Mapa ao vivo de cada entregador</span></div>
-      <div class="ad-lin"><b>Hora parada</b><span class="antes">Custo invisível</span><span class="depois">% de ociosidade por entregador</span></div>
-      <div class="ad-lin"><b>Entrega que volta</b><span class="antes">Sem motivo e sem reentrega garantida</span><span class="depois">Motivo, histórico e fila de nova tentativa</span></div>
-      <div class="ad-lin"><b>Pedido</b><span class="antes">Digitado à mão, um por um</span><span class="depois">Lido direto do PDF da nota fiscal</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ORIGEM -->
-<section class="secao">
-  <div class="cont dor-in">
-    <div>
-      <div class="kicker">Por que confiar</div>
-      <h2>Não nasceu num escritório. <span class="verde">Nasceu da rotina de entrega.</span></h2>
-      <p class="lead">A Universal Logística foi desenhada a partir da rotina real de entrega de <b>colchões e móveis</b>: várias lojas, centro de distribuição e equipe própria de entregadores. É um sistema pronto e funcionando, não uma promessa.</p>
-      <p class="lead">Cada função existe porque <b>um problema real</b> apareceu na rotina, não porque ficava bonita numa planilha.</p>
-    </div>
-    <div class="pilha">
-      <div class="card"><h3 class="verde">Nota fiscal real</h3><p class="sub">Leitura de PDF testada com notas fiscais reais de ERP.</p></div>
-      <div class="card"><h3 class="verde">Produto grande, entrega difícil</h3><p class="sub">Pensado para moto, pickup e caminhão, incluindo endereço com acesso restrito.</p></div>
-      <div class="card"><h3 class="verde">Feito por quem entrega</h3><p class="sub">Você fala direto com o sócio que vive essa rotina, não com um atendente.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FUNDADOR -->
-<section class="secao">
-  <div class="cont">
-    <div class="fund-topo">
-      <div>
-        <div class="kicker">Convite</div>
-        <h2>Só <span class="verde">5 vagas</span> de empresa fundadora.</h2>
-        <p class="lead">Estamos escolhendo poucas empresas para crescer junto. Depois delas, a condição de fundador acaba.</p>
+    <section id="diagnostico">
+      <div class="passo-t">3 · A conta com os seus números de verdade</div>
+      <div class="card">
+        <h3>Diagnóstico gratuito de 15 minutos</h3>
+        <p class="sub">Mostramos onde está o vazamento na sua operação. Você sai com o número, feche ou não.</p>
+        <div class="cta-dupla">
+          <a class="btn" data-wpp href="#">Chamar no WhatsApp</a>
+        </div>
       </div>
-      <div class="vagas"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-    </div>
-    <div class="grade3">
-      <div class="card destaque"><h3 class="verde">Você recebe</h3>
-        <ul class="check"><li><b>Setup com desconto</b> exclusivo de fundador</li><li><b>Implantação acompanhada</b> de perto pelo sócio</li><li>Leitura da <b>nota do seu ERP</b> configurada para você</li><li><b>Ajustes do sistema</b> à sua operação</li><li><b>Prioridade</b> em todas as novas funções</li></ul></div>
-      <div class="card"><h3 class="ambar">Nós pedimos</h3>
-        <ul class="check"><li>Feedback sincero e frequente</li><li>Um depoimento, <b>se o resultado vier</b></li><li>Indicar outros empresários, se fizer sentido</li></ul></div>
-      <div class="card"><h3>Perfil ideal</h3>
-        <ul class="check"><li>Vende e entrega</li><li>Tem <b>equipe própria</b> de entregadores</li><li>Faz <b>20 ou mais entregas</b> por dia</li></ul></div>
-    </div>
-  </div>
-</section>
+      <div class="card form-diag">
+        <p class="sub" style="margin:0 0 12px">Prefere que o Fabiano te chame?</p>
+        <form id="form-lead" novalidate>
+          <div class="campos">
+            <label>Seu nome<input name="nome" required maxlength="80" autocomplete="name"></label>
+            <label>Empresa<input name="empresa" required maxlength="120" autocomplete="organization"></label>
+            <label>WhatsApp com DDD<input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(62) 9…"></label>
+            <label class="isca" aria-hidden="true">Não preencha<input name="site_url" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <p class="lgpd">Usamos seus dados só para falar com você sobre o diagnóstico. Peça para sair a qualquer momento. <a href="privacidade.html">Privacidade</a></p>
+          <button class="btn" type="submit">Quero que me chamem</button>
+          <p class="msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
 
-<!-- FAQ -->
-<section class="secao" id="perguntas">
-  <div class="cont">
-    <div class="kicker">Perguntas que todo empresário faz</div>
-    <h2>Antes de você perguntar…</h2>
-    <div class="grade2 faq">
-      <div class="card"><h3>“A escala 5x2 muda alguma coisa na minha entrega?”</h3><p>Muda a conta. Com 42 horas por semana e o mesmo salário, cada hora do entregador fica uns 5% mais cara, e com duas folgas por pessoa o revezamento aumenta. Rota feita pelo sistema e equipe no mapa fazem a mesma entrega caber em menos horas, sem depender de quem conhece o caminho.</p></div>
-      <div class="card"><h3>“Minha equipe não vai saber usar.”</h3><p>Funciona no <b>navegador do celular</b>, sem instalar nada. O entregador vê a próxima parada e aperta um botão. Se ele usa WhatsApp, ele usa o app.</p></div>
-      <div class="card"><h3>“Vou ter que trocar meu sistema?”</h3><p><b>Não.</b> A Universal Logística lê o PDF da nota que o seu ERP já emite. Configuramos isso na implantação.</p></div>
-      <div class="card"><h3>“Quanto tempo para começar?”</h3><p>Cadastrou o depósito e os entregadores, em <b>menos de 5 minutos</b> já monta a primeira rota. Treinamento incluído e suporte pelo WhatsApp em horário comercial.</p></div>
-      <div class="card"><h3>“E se não for para a minha operação?”</h3><p>Por isso o primeiro passo é um <b>diagnóstico gratuito</b>. Se não fizer sentido para você, a gente fala isso com sinceridade, e você sai sabendo quanto a sua entrega custa.</p></div>
-    </div>
+    <p class="mais"><a href="completo.html#como-funciona">Ver como o sistema funciona →</a></p>
   </div>
-</section>
-
-<!-- CTA -->
-<section class="secao cta">
-  <div class="cont">
-    <div class="kicker">Próximo passo</div>
-    <h2 class="grande">Descubra quanto a sua entrega <span class="coral">está custando</span>. <span class="verde">Em 15 minutos.</span></h2>
-    <p class="lead">No diagnóstico gratuito, fazemos a conta com os números da sua operação e mostramos onde está o vazamento. <b>Você sai com o número, feche ou não.</b></p>
-    <div class="acoes centro">
-      <a class="btn" data-wpp href="#">WhatsApp: (62) 99287-6718</a>
-      <a class="btn btn-sec" href="#diagnostico">Prefiro deixar meu contato</a>
-    </div>
-    <p class="ambar vagas-txt">Apenas 5 vagas de empresa fundadora.</p>
-  </div>
-</section>
 </main>
 
-<footer class="rodape">
-  <div class="cont rodape-in">
-    <span class="marca">UNIVERSAL <b>LOGÍSTICA</b></span>
-    <span>Goiânia · GO · <a data-wpp href="#">(62) 99287-6718</a></span>
-    <span><a href="fornecedores.html">Para fornecedores e distribuidoras</a> · <a href="privacidade.html">Privacidade</a> · Telas reais do sistema com dados de demonstração.</span>
-  </div>
-</footer>
-
-<a class="wpp-flutuante" data-wpp href="#" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>
-</a>
+<div class="barra-fixa">
+  <a class="btn btn-sec" href="#calculadora">Fazer a conta</a>
+  <a class="btn" data-wpp href="#">WhatsApp</a>
+</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
