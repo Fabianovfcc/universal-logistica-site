@@ -34,6 +34,13 @@
   .curta .form-diag .campos { grid-template-columns: 1fr; }
   .mais { text-align: center; margin-top: 24px; font-size: 15px; }
   .barra-fixa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(9,13,24,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button { font: 600 14px Inter, sans-serif; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  .presets button.ativo { border-color: var(--coral, #ff5d6c); background: var(--coral-bg); }
+  .ao-vivo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--coral-bg); font-weight: 600; }
+  .ao-vivo b { font: 800 24px Poppins, sans-serif; }
+  .exemplo { font-size: 14px; color: var(--mut); margin: -4px 0 0; }
+  .wpp-conta { display: block; text-align: center; margin-top: 14px; }
   .barra-fixa .btn { flex: 1; text-align: center; padding: 12px 10px; font-size: 15px; }
 </style>
 </head>
@@ -51,9 +58,16 @@
       <div class="passo-t">1 · Sua operação</div>
       <div class="calc">
         <form class="card calc-entrada" id="calc" onsubmit="return false">
+          <p class="exemplo">Já vem com um exemplo. Toque no tamanho mais parecido com o seu ou troque os números.</p>
+          <div class="presets" role="group" aria-label="Tamanho da operação">
+            <button type="button" data-preset="3,40,2">3 entregadores · 40/dia</button>
+            <button type="button" data-preset="8,120,3">8 · 120/dia</button>
+            <button type="button" data-preset="15,300,4">15 · 300/dia</button>
+          </div>
           <label>Quantos entregadores?<input type="number" id="c-entregadores" min="1" max="500" value="3" inputmode="numeric"></label>
           <label>Entregas por dia<input type="number" id="c-entregas" min="1" max="10000" value="40" inputmode="numeric"></label>
           <label>Horas por dia montando rota<input type="number" id="c-hrota" min="0" step="0.5" value="2" inputmode="decimal"></label>
+          <div class="ao-vivo" aria-live="polite"><span>Perda estimada</span><b class="coral" id="c-vivo">R$ 0/mês</b></div>
           <details><summary>Ajustar o resto (opcional)</summary>
             <label>Gasto com combustível por mês (R$)<input type="number" id="c-combustivel" min="0" step="100" value="3000" inputmode="numeric"></label>
             <label>Custo de uma entrega que volta (R$)<input type="number" id="c-falha" min="0" value="35" inputmode="numeric"></label>
@@ -70,6 +84,7 @@
           <div class="total"><span>Perda estimada</span><span class="coral" id="c-total">R$ 0</span></div>
           <div class="ano" id="c-ano"></div>
           <div class="resultado" id="c-metade"></div>
+          <a class="btn wpp-conta" data-wpp href="#">Mandar essa conta para o Fabiano no WhatsApp</a>
         </div>
         <div class="aviso-5x2">Na 5x2, cada hora parada pesa mais: a hora de cada um fica uns 5% mais cara, e a rota não pode depender de quem está de folga.</div>
       </div>

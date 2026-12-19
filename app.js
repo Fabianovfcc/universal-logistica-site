@@ -50,12 +50,13 @@
     }
   })()
   evento('visita')
-  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href*="wa.me"]')) evento('whatsapp') })
+  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href*="wa.me"]')) evento('whatsapp', ultimo?.total ?? null) })
 
-  document.querySelectorAll('[data-wpp]').forEach((a) => {
-    a.href = `https://wa.me/${WPP}?text=${encodeURIComponent(textoWpp)}`
+  const ligarWpp = (texto) => document.querySelectorAll('[data-wpp]').forEach((a) => {
+    a.href = `https://wa.me/${WPP}?text=${encodeURIComponent(texto)}`
     a.target = '_blank'; a.rel = 'noopener'
   })
+  ligarWpp(textoWpp)
 
   // Checklist: acende o aviso com 2 ou mais
   const marcas = document.querySelectorAll('.checklist input')
@@ -106,8 +107,18 @@
     $('c-ano').innerHTML = `≈ <b>${brl(total * 12)} por ano</b>`
     $('c-metade').innerHTML = `<small>FAÇA A CONTA</small>Se um sistema recuperar só <b class="verde">metade</b> disso, são <b class="verde">${brl(total / 2)} por mês</b> de volta ao caixa.`
     ultimo = { entregadores, entregasDia, total }
+    if ($('c-vivo')) $('c-vivo').textContent = `${brl(total)}/mês`
+    // Na página curta, o WhatsApp já leva a conta da pessoa: ela só aperta enviar.
+    if (P5X2) ligarWpp(`Oi, Fabiano! Fiz a conta da 5x2 no site: ${entregadores} entregador${entregadores > 1 ? 'es' : ''}, ${fmt(entregasDia)} entregas por dia, perda estimada de ${brl(total)} por mês. Quero ver isso com os números de verdade.`)
   }
   $('calc').addEventListener('input', calcular)
+  // Botões de tamanho: um toque preenche os 3 números principais (conta como uso da calculadora)
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const [e, d, h] = b.dataset.preset.split(',')
+    $('c-entregadores').value = e; $('c-entregas').value = d; $('c-hrota').value = h
+    document.querySelectorAll('[data-preset]').forEach((x) => x.classList.toggle('ativo', x === b))
+    $('calc').dispatchEvent(new Event('input', { bubbles: true }))
+  }))
   calcular()
 
   // Painel: chegou na calculadora (1x) e usou de verdade (3 s depois da última mudança, 1x por página)
