@@ -91,7 +91,7 @@ ul.check li::before { content: '✓'; position: absolute; left: 0; top: 1px; wid
 .janela .barra span { margin-left: 12px; font-size: 12px; color: var(--mut); }
 .janela img { width: 100%; }
 .celular { padding: 9px; background: #05070d; border-radius: 40px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 2px #283352; }
-.celular img { border-radius: 32px; width: 100%; }
+.celular img { border-radius: 32px; width: 100%; height: auto; display: block; }
 .pilha { display: flex; flex-direction: column; gap: 16px; }
 .bolhas-cel { display: flex; gap: 30px; align-items: center; justify-content: center; }
 .bolhas-cel .celular { width: 260px; flex: none; }
