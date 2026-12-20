@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do sistema · Universal Logística</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+  .manual h2 { margin-top: 2.2em; }
+  .manual h3 { margin-top: 1.6em; }
+  .manual figure { margin: 1.2em 0; }
+  .manual figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); }
+  .manual figure.cel { max-width: 300px; }
+  .manual figcaption { font-size: .85em; opacity: .7; margin-top: .4em; }
+  .manual .lado { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .manual .lado > div { flex: 1 1 300px; }
+  .manual .aviso { border-left: 3px solid #2ee59d; padding: .6em 1em; background: rgba(46,229,157,.06); border-radius: 6px; }
+  .manual .indice a { margin-right: 1em; }
+  .manual ol li, .manual ul li { margin: .35em 0; }
+  @media print { .topo, .indice { display: none; } .manual figure img { border: 1px solid #ccc; } a { color: inherit; } }
+</style>
+</head>
+<body>
+<header class="topo"><div class="cont topo-in"><a href="/" class="marca">UNIVERSAL <b>LOGÍSTICA</b></a></div></header>
+<main class="cont texto manual">
+  <h1>Manual do sistema</h1>
+  <p class="fraco">Versão de 20/12/2026 · para o gestor e para o entregador.</p>
+  <p class="indice"><a href="#gestor">Parte 1 · Gestor</a> <a href="#entregador">Parte 2 · Entregador</a> <a href="#duvidas">Dúvidas comuns</a></p>
+
+  <!-- ====================================================== GESTOR -->
+  <h2 id="gestor">Parte 1 · Gestor</h2>
+
+  <h3>1. Primeiro acesso (uma vez só)</h3>
+  <ol>
+    <li>Entre em <b>universallogistica.com.br/sistema</b> com o e-mail e a senha provisória que você recebeu.</li>
+    <li>No menu, clique em <b>🔒 Trocar senha</b> e crie a sua (10 ou mais caracteres, com letras e números).</li>
+    <li>Em <b>🧭 Montar Rotas</b>, cadastre o <b>depósito</b>: o lugar de onde as rotas saem.</li>
+    <li>Em <b>🏍️ Equipe</b>, cadastre cada entregador com nome, e-mail e uma senha. Passe o login para ele pessoalmente ou pelo WhatsApp.</li>
+    <li>Peça para cada entregador com Android instalar o app em <b>universallogistica.com.br/app</b> (o passo a passo está na própria página). Quem usa iPhone entra pelo navegador, no mesmo endereço do sistema.</li>
+  </ol>
+
+  <h3>2. O dia a dia, em 4 passos</h3>
+  <ol>
+    <li><b>Pedidos.</b> Em <b>📄 Ler Notas</b>, envie os PDFs das notas fiscais: o sistema lê cliente, endereço e valor e cria os pedidos. Pedido sem nota: <b>➕ Novo Pedido</b>.</li>
+    <li><b>Rotas.</b> Em <b>🧭 Montar Rotas</b>, escolha o depósito e clique em <b>🚀 Montar Rotas do Dia</b>. O sistema divide as entregas entre os entregadores e calcula a melhor ordem de cada rota.</li>
+    <li><b>Acompanhar.</b> No <b>📊 Dashboard</b>, o mapa mostra cada entregador ao vivo (atualiza a cada 7 segundos) e cada entrega com a cor do status.</li>
+    <li><b>Fechar o dia.</b> Em <b>📈 Relatórios</b>, veja entregas por entregador, tempo em rota, tempo parado, espera no depósito e os clientes com entregas sem sucesso.</li>
+  </ol>
+  <figure><img src="img/painel.jpg" alt="Painel do gestor com os números do dia"><figcaption>Painel: total do dia, pendentes, em entrega e entregues.</figcaption></figure>
+
+  <h3>3. O mapa: cores e alertas</h3>
+  <figure><img src="img/mapa.jpg" alt="Mapa com entregadores e entregas coloridas por status"><figcaption>Cada entregador tem uma cor; o traçado é a rota dele.</figcaption></figure>
+  <ul>
+    <li><b>Cores das entregas:</b> cinza = sem entregador · azul = aguardando saída · laranja = a caminho · vermelho = atrasada · verde = entregue · roxo = nova tentativa.</li>
+    <li><b>⏰ Atraso:</b> a entrega passou do tempo previsto com folga.</li>
+    <li><b>🧭 Fora da rota:</b> o entregador está a mais de 300 m do caminho dele há mais de 1 minuto.</li>
+    <li><b>🚨 Localização falsa:</b> o celular do entregador está com um app de GPS falso ligado, ou a posição dele deu um salto impossível.</li>
+    <li><b>📍 Entrega longe do endereço:</b> a entrega foi confirmada a mais de 300 m do endereço do cliente.</li>
+  </ul>
+  <p class="aviso">Os alertas 🚨 e 📍 não acusam ninguém sozinhos: GPS ruim também acontece. Use para conversar com o entregador e conferir a foto do comprovante (📷 na lista de pedidos).</p>
+
+  <h3>4. Quando a entrega não acontece</h3>
+  <figure><img src="img/retorno-compacto.jpg" alt="Fila de nova tentativa"><figcaption>Fila de nova tentativa no painel.</figcaption></figure>
+  <ul>
+    <li>Se o entregador marca <b>❌ Não consegui entregar</b> (cliente ausente, endereço errado…), o pedido volta para a fila de <b>Nova tentativa</b> no painel, com o motivo.</li>
+    <li>Abra a linha para ver o histórico de tentativas daquele cliente, e use <b>Reatribuir Entrega</b> para mandar de novo.</li>
+  </ul>
+
+  <h3>5. Segurança da sua conta</h3>
+  <ul>
+    <li>Cada pessoa usa o próprio login. Não compartilhe a senha do gestor.</li>
+    <li>Quando alguém sair da equipe, desative o cadastro dele em <b>Equipe</b> no mesmo dia.</li>
+    <li>O entregador só vê as entregas dele. Valores, endereços e cadastros só o gestor altera.</li>
+    <li>O cliente final só vê o próprio pedido pelo link de rastreio, e a posição do entregador só aparece com o pedido dele a caminho.</li>
+  </ul>
+
+  <!-- ====================================================== ENTREGADOR -->
+  <h2 id="entregador">Parte 2 · Entregador</h2>
+
+  <div class="lado">
+    <div>
+      <h3>1. Instalar e entrar</h3>
+      <ol>
+        <li><b>Android:</b> abra <b>universallogistica.com.br/app</b> no celular, baixe e instale o app (a página explica cada toque). <b>iPhone:</b> use o navegador em <b>universallogistica.com.br/sistema</b>.</li>
+        <li>Entre com o e-mail e a senha que o gestor passou.</li>
+        <li>Quando o app pedir, permita a <b>localização "o tempo todo"</b> e as <b>notificações</b>. Sem isso o gestor não vê você no mapa e você não recebe aviso de rota nova.</li>
+      </ol>
+      <h3>2. Começar o dia</h3>
+      <ol>
+        <li>Deixe <b>Meu Status</b> em <b>DISPONÍVEL</b>.</li>
+        <li>Quando o gestor montar a rota, ela aparece em <b>ROTA DO DIA</b> (e chega uma notificação).</li>
+        <li>Toque em <b>Iniciar / Continuar Rota</b>. A ordem das paradas já vem calculada: siga a ordem.</li>
+      </ol>
+    </div>
+    <figure class="cel"><img src="img/motorista-home-mobile.jpg" alt="Tela inicial do entregador"><figcaption>Tela inicial: rota do dia e entregas.</figcaption></figure>
+  </div>
+
+  <div class="lado">
+    <div>
+      <h3>3. Em cada parada</h3>
+      <ol>
+        <li>Toque em <b>🚀 SAIR PARA ENTREGA</b> quando sair. O cliente recebe o aviso e passa a ver você chegando.</li>
+        <li>Siga a navegação na tela.</li>
+        <li>Chegou: <b>📲 AVISAR: CHEGAMOS</b> (opcional, manda aviso ao cliente).</li>
+        <li>Entregou: tire a <b>📷 FOTO DA ENTREGA</b> (mercadoria ou canhoto assinado) e toque em <b>✅ CONFIRMAR ENTREGA</b>. Confirme <b>no endereço</b>: o sistema registra onde a entrega foi confirmada.</li>
+        <li>Não deu: toque em <b>❌ Não consegui entregar</b>, escolha o motivo e siga para a próxima. O pedido volta para o gestor.</li>
+      </ol>
+    </div>
+    <figure class="cel"><img src="img/motorista-mobile.jpg" alt="Tela de navegação até a parada"><figcaption>Navegação até a parada.</figcaption></figure>
+  </div>
+
+  <h3>4. Regras que protegem você</h3>
+  <ul>
+    <li>Não use app de "GPS falso" ou de localização simulada: o sistema detecta e avisa o gestor.</li>
+    <li>Não passe sua senha para outro entregador. Tudo o que for feito com o seu login fica no seu nome.</li>
+    <li>A localização só é enviada enquanto você está em rota com o app aberto ou em segundo plano. Ao terminar o dia, toque em <b>Sair</b>.</li>
+    <li>Se o app mostrar a faixa verde <b>Atualizar</b>, toque nela e instale a versão nova.</li>
+  </ul>
+
+  <!-- ====================================================== DÚVIDAS -->
+  <h2 id="duvidas">Dúvidas comuns</h2>
+  <ul>
+    <li><b>O entregador não aparece no mapa.</b> Confira se ele está DISPONÍVEL, com a localização "o tempo todo" liberada e o app aberto. A posição aparece em até 30 segundos.</li>
+    <li><b>Não chegou notificação de rota nova.</b> Confira se as notificações do app estão liberadas em Configurações → Apps → Universal Logística.</li>
+    <li><b>Esqueci a senha.</b> Gestor: fale com a Universal Logística. Entregador: fale com o seu gestor, que cria uma senha nova em Equipe.</li>
+    <li><b>Outras dúvidas:</b> WhatsApp <a href="https://wa.me/5562992876718">(62) 99287-6718</a>.</li>
+  </ul>
+  <p class="fraco"><a href="/termos-sistema.html">Termos de uso</a> · <a href="/privacidade-sistema.html">Política de privacidade</a></p>
+</main>
+</body>
+</html>
