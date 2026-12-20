@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App do entregador · Universal Logística</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090d18">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+  .app-pag { padding: 32px 0 60px; }
+  .app-pag .cont { width: min(560px, 100% - 32px); }
+  .app-pag h1 { font: 800 clamp(28px, 7vw, 38px)/1.15 Poppins, sans-serif; margin-top: 18px; }
+  .app-pag .btn { display: block; text-align: center; margin: 22px 0 8px; font-size: 18px; }
+  .passos { counter-reset: p; display: grid; gap: 12px; margin-top: 18px; padding: 0; list-style: none; }
+  .passos li { counter-increment: p; position: relative; padding: 14px 16px 14px 56px; border: 1px solid var(--line); border-radius: 14px; }
+  .passos li::before { content: counter(p); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--coral-bg); font-weight: 800; display: grid; place-items: center; }
+  .nota { font-size: 14px; color: var(--mut); }
+</style>
+</head>
+<body>
+<main class="app-pag">
+  <div class="cont">
+    <a href="/" class="marca">UNIVERSAL <b>LOGÍSTICA</b></a>
+    <h1>App do entregador</h1>
+    <p class="lead">Para Android. Com o app, a sua localização continua indo para o gestor mesmo com a tela apagada.</p>
+    <a class="btn" id="baixar" href="universal-logistica-entregador.apk" download>Baixar o app (Android)</a>
+    <p class="nota" id="versao"></p>
+
+    <h3 style="margin-top:28px">Como instalar (só na primeira vez)</h3>
+    <ol class="passos">
+      <li>Toque em <b>Baixar o app</b>. Se o celular perguntar, toque em <b>Baixar mesmo assim</b>.</li>
+      <li>Abra o arquivo baixado (aparece na barra de notificações ou em <b>Downloads</b>).</li>
+      <li>O Android vai avisar que o app não veio da loja. Toque em <b>Configurações</b> e ligue <b>Permitir desta fonte</b>. Volte e toque em <b>Instalar</b>.</li>
+      <li>Abra o app, escolha <b>Motoboy</b> e entre com o e-mail e a senha que o seu gestor te passou.</li>
+      <li>Quando o app pedir, toque em <b>Permitir</b> para localização e notificações. Em localização, escolha <b>Permitir o tempo todo</b> se aparecer.</li>
+    </ol>
+    <p class="nota" style="margin-top:18px">Durante a rota fica um aviso fixo na barra do celular: “Universal Logística · rota em andamento”. É ele que mantém o GPS ligado com a tela apagada.</p>
+    <p class="nota">iPhone ainda não tem app: use o endereço <a href="/sistema/">universallogistica.com.br/sistema</a> e deixe a tela ligada durante a rota.</p>
+  </div>
+</main>
+<script>
+  fetch('versao.json', { cache: 'no-store' }).then(r => r.json()).then(v => {
+    document.getElementById('versao').textContent = 'Versão ' + v.nome + ' · ' + v.data
+  }).catch(() => {})
+</script>
+</body>
+</html>

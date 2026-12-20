@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /sistema/
+Disallow: /app/
 Sitemap: https://universallogistica.com.br/sitemap.xml
