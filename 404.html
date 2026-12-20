@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada · Universal Logística</title>
+<meta name="robots" content="noindex">
+<script>
+  // O sistema (/sistema/) é uma página só: o GitHub Pages não conhece /sistema/admin/rotas etc.
+  // e cai aqui. Devolvemos para /sistema/?p=<caminho>, e o sistema abre a tela certa.
+  (function () {
+    var l = window.location
+    if (l.pathname.indexOf('/sistema/') === 0) {
+      l.replace('/sistema/?p=' + encodeURIComponent(l.pathname.slice(9) + l.search).replace(/%2F/g, '/') + l.hash)
+    }
+  })()
+</script>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main class="cont" style="padding:80px 0;text-align:center">
+  <h1>Página não encontrada</h1>
+  <p class="lead"><a href="/">Voltar para a Universal Logística</a></p>
+</main>
+</body>
+</html>
