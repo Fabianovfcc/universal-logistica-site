@@ -214,3 +214,16 @@ button[disabled] { opacity: .6; cursor: wait; }
 .faixa-5x2 p:first-child { font-size: clamp(18px, 2vw, 22px); }
 .faixa-5x2 b { color: var(--verde); }
 .faixa-5x2 .btn { margin-top: 10px; }
+
+/* App do entregador (21/12/2026): três celulares com legenda */
+.app-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 40px; }
+.app-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.app-item .celular { width: min(250px, 100%); }
+.app-item figcaption { color: var(--sub); font-size: 16px; line-height: 1.5; max-width: 300px; }
+.app-item figcaption > b:first-child { display: block; color: var(--txt); font: 700 19px Poppins, sans-serif; margin-bottom: 6px; }
+.app-extra { margin-top: 40px; max-width: 760px; }
+@media (max-width: 900px) {
+  .app-grade { grid-template-columns: 1fr; }
+  .app-item { flex-direction: row; align-items: center; }
+  .app-item .celular { width: 42%; flex: none; }
+}
