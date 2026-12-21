@@ -127,11 +127,43 @@
     const obs = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { evento('calculadora_vista'); obs.disconnect() } }, { threshold: 0.3 })
     obs.observe(secaoCalc)
   }
+  // Medição detalhada (21/12/2026): rolagem, primeiro toque, resultado visto e tempo na calculadora (1x cada)
+  const marcos = [25, 50, 75, 100], vistos = new Set()
+  const medirRolagem = () => {
+    const alto = document.documentElement.scrollHeight - innerHeight
+    const pct = alto <= 0 ? 100 : Math.round((scrollY / alto) * 100)
+    for (const m of marcos) if (pct >= m - 2 && !vistos.has(m)) { vistos.add(m); evento('rolagem_' + m) }
+    if (vistos.size === marcos.length) removeEventListener('scroll', rolou)
+  }
+  let quadro = 0
+  const rolou = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; medirRolagem() }) }
+  addEventListener('scroll', rolou, { passive: true })
+  let tocou = false
+  const primeiroToque = (e) => {
+    if (tocou || !e.target.closest?.('#calc, [data-preset]')) return
+    tocou = true; evento('calculadora_toque')
+  }
+  document.addEventListener('pointerdown', primeiroToque, true)
+  document.addEventListener('focusin', primeiroToque, true)
+  if (secaoCalc && 'IntersectionObserver' in window) {
+    let tempo = null
+    const obsTempo = new IntersectionObserver((en) => {
+      if (en.some((x) => x.isIntersecting)) { if (!tempo) tempo = setTimeout(() => { evento('calculadora_tempo'); obsTempo.disconnect() }, 15000) }
+      else { clearTimeout(tempo); tempo = null }
+    }, { threshold: 0.3 })
+    obsTempo.observe(secaoCalc)
+  }
+  const caixaTotal = $('c-total')
+  const resultadoVisto = () => {
+    if (!caixaTotal || !('IntersectionObserver' in window)) return
+    const obsRes = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { evento('calculadora_resultado', ultimo?.total ?? null); obsRes.disconnect() } }, { threshold: 0.6 })
+    obsRes.observe(caixaTotal)
+  }
   let usou = false, espera = null
   $('calc').addEventListener('input', () => {
     if (usou) return
     clearTimeout(espera)
-    espera = setTimeout(() => { usou = true; evento('calculadora_usada', ultimo?.total ?? null) }, 3000)
+    espera = setTimeout(() => { usou = true; evento('calculadora_usada', ultimo?.total ?? null); resultadoVisto() }, 3000)
   })
 
   // Formulário → CRM
